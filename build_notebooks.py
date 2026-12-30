@@ -2,8 +2,8 @@
 
 Run:  python build_notebooks.py
 Output:
-  notebooks/session1_participant.ipynb   (exercises left blank)
-  notebooks/session1_instructor.ipynb    (exercises filled in)
+  notebooks/lesson001_session1/session1_participant.ipynb   (exercises left blank)
+  notebooks/lesson001_session1/session1_instructor.ipynb    (exercises filled in)
 
 Each section is a list of cells. Exercise cells carry a `solution`; the
 participant build replaces the solution body with a "# Write your solution
@@ -67,7 +67,7 @@ A **deliberately messy** sales export, `data/messy_sales.csv` (~420 rows).
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/messy_sales.csv")
+df = pd.read_csv("../../data/messy_sales.csv")
 df.head()
 """),
 

@@ -2,8 +2,8 @@
 
 Run:  python build_session1_practice.py
 Output:
-  notebooks/session1_practice_participant.ipynb   (tasks left blank)
-  notebooks/session1_practice_instructor.ipynb    (tasks filled in)
+  notebooks/lesson001_session1/session1_practice_participant.ipynb   (tasks left blank)
+  notebooks/lesson001_session1/session1_practice_instructor.ipynb    (tasks filled in)
 
 One end-to-end exercise on a new dataset (data/food_delivery_orders.csv) that
 reuses everything in Session 1 up to and including section 10:
@@ -81,7 +81,7 @@ Money is in Uzbek so'm (UZS).
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/food_delivery_orders.csv")
+df = pd.read_csv("../../data/food_delivery_orders.csv")
 df.head()
 """),
 

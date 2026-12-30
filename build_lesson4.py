@@ -2,8 +2,8 @@
 
 Run:  python build_lesson4.py
 Output:
-  notebooks/lesson4_agg_transform_participant.ipynb
-  notebooks/lesson4_agg_transform_instructor.ipynb
+  notebooks/lesson004_agg_transform/lesson4_agg_transform_participant.ipynb
+  notebooks/lesson004_agg_transform/lesson4_agg_transform_instructor.ipynb
 
 Second half of Session 2 in the unit format: one small concept per unit,
 taught as  example -> instructor writes -> student writes.
@@ -43,7 +43,7 @@ groups. Today we go one step further:
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/cleaned_orders.csv")
+df = pd.read_csv("../../data/cleaned_orders.csv")
 df["order_date"] = pd.to_datetime(df["order_date"])
 
 print(df.shape)

@@ -2,8 +2,8 @@
 
 Run:  python build_agg_transform_practice.py
 Output:
-  notebooks/agg_transform_practice_20min_participant.ipynb
-  notebooks/agg_transform_practice_20min_instructor.ipynb
+  notebooks/lesson004_agg_transform/agg_transform_practice_20min_participant.ipynb
+  notebooks/lesson004_agg_transform/agg_transform_practice_20min_instructor.ipynb
 
 Five tasks on data/taxi_rides.csv. Uses only what Lesson 4 taught. Given
 cells never depend on student answers, so the participant notebook runs top
@@ -37,7 +37,7 @@ business), `km`, `fare`.
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/taxi_rides.csv")
+df = pd.read_csv("../../data/taxi_rides.csv")
 print(df.shape)
 df.head()
 """),

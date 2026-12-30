@@ -5,6 +5,7 @@ cells carry a `solution`: the participant build shows only the stub, the
 instructor build shows the worked answer.
 """
 
+import glob
 import os
 
 import nbformat as nbf
@@ -100,7 +101,7 @@ def build(cells_spec, name, instructor):
         "language_info": {"name": "python"},
     }
     os.makedirs(NB_DIR, exist_ok=True)
-    path = os.path.join(NB_DIR, f"{name}.ipynb")
+    path = (glob.glob(os.path.join(NB_DIR, "**", f"{name}.ipynb"), recursive=True) + [os.path.join(NB_DIR, f"{name}.ipynb")])[0]
     with open(path, "w") as f:
         nbf.write(nb, f)
     print(f"Wrote {path} ({len(cells)} cells)")

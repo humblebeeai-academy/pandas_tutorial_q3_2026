@@ -2,8 +2,8 @@
 
 Run:  python build_lesson3.py
 Output:
-  notebooks/lesson3_loc_iloc_groupby_participant.ipynb
-  notebooks/lesson3_loc_iloc_groupby_instructor.ipynb
+  notebooks/lesson003_loc_iloc_groupby/lesson3_loc_iloc_groupby_participant.ipynb
+  notebooks/lesson003_loc_iloc_groupby/lesson3_loc_iloc_groupby_instructor.ipynb
 
 First half of Session 2 in the unit format: one small concept per unit,
 taught as  example -> instructor writes -> student writes.
@@ -46,7 +46,7 @@ into real dates after loading (Lesson 2, Unit 4).
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/cleaned_orders.csv")
+df = pd.read_csv("../../data/cleaned_orders.csv")
 df["order_date"] = pd.to_datetime(df["order_date"])
 
 print(df.shape)

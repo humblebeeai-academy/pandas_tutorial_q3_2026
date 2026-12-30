@@ -2,8 +2,8 @@
 
 Run:  python build_lesson2.py
 Output:
-  notebooks/lesson2_duplicates_types_columns_participant.ipynb
-  notebooks/lesson2_duplicates_types_columns_instructor.ipynb
+  notebooks/lesson002_duplicates_types_columns/lesson2_duplicates_types_columns_participant.ipynb
+  notebooks/lesson002_duplicates_types_columns/lesson2_duplicates_types_columns_instructor.ipynb
 
 Finishes Session 1 (sections 11-17) in the unit format: one small concept per
 unit, taught as  example -> instructor writes -> student writes.
@@ -52,7 +52,7 @@ run it.
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/messy_sales.csv")
+df = pd.read_csv("../../data/messy_sales.csv")
 
 # Clean text (last lesson, section 8)
 df["city"] = df["city"].str.strip().str.title()

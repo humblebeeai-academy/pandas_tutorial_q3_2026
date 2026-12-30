@@ -2,8 +2,8 @@
 
 Run:  python build_quick_practice.py
 Output:
-  notebooks/quick_practice_15min_participant.ipynb
-  notebooks/quick_practice_15min_instructor.ipynb
+  notebooks/quick_practice/quick_practice_15min_participant.ipynb
+  notebooks/quick_practice/quick_practice_15min_instructor.ipynb
 
 Five short tasks on data/cinema_bookings.csv. Uses only what was taught up to
 Lesson 2, Unit 2 (Session 1, sections 3-11).
@@ -35,7 +35,7 @@ Do the tasks in order. Stuck for more than a minute? Use the hint.
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/cinema_bookings.csv")
+df = pd.read_csv("../../data/cinema_bookings.csv")
 df.head()
 """),
 

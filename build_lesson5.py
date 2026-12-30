@@ -2,8 +2,8 @@
 
 Run:  python build_lesson5.py
 Output:
-  notebooks/lesson5_joins_append_participant.ipynb
-  notebooks/lesson5_joins_append_instructor.ipynb
+  notebooks/lesson005_joins_append/lesson5_joins_append_participant.ipynb
+  notebooks/lesson005_joins_append/lesson5_joins_append_instructor.ipynb
 
 Same unit format as lessons 2-4. Every join uses the same tiny tables
 (data/shop/), so students can check each result by eye:
@@ -54,10 +54,10 @@ Money is in so'm.
     code("""
 import pandas as pd
 
-orders = pd.read_csv("../data/shop/orders_jan.csv")
-customers = pd.read_csv("../data/shop/customers.csv")
-products = pd.read_csv("../data/shop/products.csv")
-deliveries = pd.read_csv("../data/shop/deliveries.csv")
+orders = pd.read_csv("../../data/shop/orders_jan.csv")
+customers = pd.read_csv("../../data/shop/customers.csv")
+products = pd.read_csv("../../data/shop/products.csv")
+deliveries = pd.read_csv("../../data/shop/deliveries.csv")
 
 orders
 """),
@@ -421,7 +421,7 @@ your totals are too high. This is the most common mistake with joins.
             *problem(
                 md("We get a newer customer list. Same left join as in Unit 2:"),
                 code("""
-customers_updated = pd.read_csv("../data/shop/customers_updated.csv")
+customers_updated = pd.read_csv("../../data/shop/customers_updated.csv")
 
 wrong = orders.merge(customers_updated, on="customer_id", how="left")
 
@@ -461,7 +461,7 @@ print("After: ", len(fixed), "orders,", fixed["total"].sum())
 (newest) price, then left join it to `orders`. Check the number of rows.
 """,
         """
-price_list = pd.read_csv("../data/shop/price_list.csv")
+price_list = pd.read_csv("../../data/shop/price_list.csv")
 print(price_list[price_list["product_id"].duplicated(keep=False)])
 
 prices = price_list.drop_duplicates(subset="product_id", keep="last")
@@ -475,7 +475,7 @@ print("Rows:", len(with_price))  # still 8
 only its **last** attempt, and check the total.
 """,
         """
-delivery_log = pd.read_csv("../data/shop/delivery_log.csv")
+delivery_log = pd.read_csv("../../data/shop/delivery_log.csv")
 print("Too many rows:", len(orders.merge(delivery_log, on="order_id", how="left")))
 # Orders 104 and 107 have two attempts, so they appear twice.
 
@@ -498,7 +498,7 @@ February's orders are in a new file. The columns are the same, there are just
 Python lists have `.append()`, and many old tutorials use it for tables too:
 """),
                 code("""
-orders_feb = pd.read_csv("../data/shop/orders_feb.csv")
+orders_feb = pd.read_csv("../../data/shop/orders_feb.csv")
 orders_feb
 """),
                 fails("""
@@ -535,7 +535,7 @@ Two new customers joined in February (`customers_feb.csv`). Add them to
 `customers` as `all_customers`. How many customers are there now?
 """,
         """
-customers_feb = pd.read_csv("../data/shop/customers_feb.csv")
+customers_feb = pd.read_csv("../../data/shop/customers_feb.csv")
 
 all_customers = pd.concat([customers, customers_feb], ignore_index=True)
 print(len(all_customers))  # 6 + 2 = 8
@@ -546,7 +546,7 @@ Append `deliveries_feb.csv` to `deliveries`. Check the number of rows. Then
 count: which **courier** made the most deliveries in the two months?
 """,
         """
-deliveries_feb = pd.read_csv("../data/shop/deliveries_feb.csv")
+deliveries_feb = pd.read_csv("../../data/shop/deliveries_feb.csv")
 
 all_deliveries = pd.concat([deliveries, deliveries_feb], ignore_index=True)
 print(len(all_deliveries))  # 6 + 4 = 10
@@ -566,7 +566,7 @@ even a little different, you get a new column, and no error.
             *problem(
                 md("Now add March, and calculate the revenue:"),
                 code("""
-orders_mar = pd.read_csv("../data/shop/orders_mar.csv")
+orders_mar = pd.read_csv("../../data/shop/orders_mar.csv")
 
 wrong = pd.concat([orders, orders_feb, orders_mar], ignore_index=True)
 print("Orders: ", len(wrong))
@@ -603,8 +603,8 @@ Append `customers`, `customers_feb.csv` and `customers_mar.csv` into one
 table. First compare the column names. Fix them if you need to.
 """,
         """
-customers_feb = pd.read_csv("../data/shop/customers_feb.csv")
-customers_mar = pd.read_csv("../data/shop/customers_mar.csv")
+customers_feb = pd.read_csv("../../data/shop/customers_feb.csv")
+customers_mar = pd.read_csv("../../data/shop/customers_mar.csv")
 print(list(customers.columns))
 print(list(customers_mar.columns))  # "City", not "city"
 
@@ -620,8 +620,8 @@ Do the same for the deliveries: `deliveries`, `deliveries_feb.csv` and
 missing values**.
 """,
         """
-deliveries_feb = pd.read_csv("../data/shop/deliveries_feb.csv")
-deliveries_mar = pd.read_csv("../data/shop/deliveries_mar.csv")
+deliveries_feb = pd.read_csv("../../data/shop/deliveries_feb.csv")
+deliveries_mar = pd.read_csv("../../data/shop/deliveries_mar.csv")
 
 deliveries_mar = deliveries_mar.rename(columns={"Courier": "courier"})
 deliveries_q1 = pd.concat([deliveries, deliveries_feb, deliveries_mar], ignore_index=True)
@@ -647,8 +647,8 @@ print(deliveries_q1.isna().sum())
 """),
     exercise(STUDENT_STUB, """
 # 1. Append
-customers_feb = pd.read_csv("../data/shop/customers_feb.csv")
-customers_mar = pd.read_csv("../data/shop/customers_mar.csv").rename(columns={"City": "city"})
+customers_feb = pd.read_csv("../../data/shop/customers_feb.csv")
+customers_mar = pd.read_csv("../../data/shop/customers_mar.csv").rename(columns={"City": "city"})
 customers_q1 = pd.concat([customers, customers_feb, customers_mar], ignore_index=True)
 
 # 2. Check the key

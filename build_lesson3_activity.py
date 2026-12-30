@@ -2,8 +2,8 @@
 
 Run:  python build_lesson3_activity.py
 Output:
-  notebooks/lesson3_activity_participant.ipynb
-  notebooks/lesson3_activity_instructor.ipynb
+  notebooks/lesson003_loc_iloc_groupby/lesson3_activity_participant.ipynb
+  notebooks/lesson003_loc_iloc_groupby/lesson3_activity_instructor.ipynb
 
 A 20-25 minute pair activity on data/coffee_shop_orders.csv. Uses only what
 Lesson 3 taught. Given cells never depend on student answers, so the
@@ -43,7 +43,7 @@ The data is already clean.
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/coffee_shop_orders.csv")
+df = pd.read_csv("../../data/coffee_shop_orders.csv")
 print(df.shape)
 df.head()
 """),

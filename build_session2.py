@@ -2,8 +2,8 @@
 
 Run:  python build_session2.py
 Output:
-  notebooks/session2_participant.ipynb   (exercises left blank)
-  notebooks/session2_instructor.ipynb    (exercises filled in)
+  notebooks/lesson002_duplicates_types_columns/session2_participant.ipynb   (exercises left blank)
+  notebooks/lesson002_duplicates_types_columns/session2_instructor.ipynb    (exercises filled in)
 
 Requires data/cleaned_orders.csv — produce it with `python make_cleaned_dataset.py`.
 """
@@ -60,7 +60,7 @@ can go straight to analysis. Same meaning of a row: **one order**.
     code("""
 import pandas as pd
 
-df = pd.read_csv("../data/cleaned_orders.csv")
+df = pd.read_csv("../../data/cleaned_orders.csv")
 
 df["order_date"] = pd.to_datetime(df["order_date"])
 
